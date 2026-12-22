@@ -1,0 +1,26 @@
+# PeTu
+
+Python package `petu` (Poetry): a fully automated pipeline for segmenting pediatric brain tumors with a 3D nnU-Net model trained on co-registered T1c, T1n, T2w and T2f MRI. Output regions: T2-hyperintense region, enhancing tumor and cystic component.
+
+## Layout
+- `petu/`: package with the subpackage `utils`. `tests/`: pytest suite. `docs/source/`: Sphinx documentation. `CONTRIBUTING.md`.
+
+## Commands
+```bash
+poetry install --with dev
+poetry run pytest
+poetry run flake8 . --select=E9,F63,F7,F82
+```
+Python ^3.10. Versions come from git tags (poetry-dynamic-versioning).
+
+## Project-specific review points
+- The model is trained on pediatric data from one hospital. Statements in documentation about generalization or performance must match the paper or the README, review wording that claims more.
+- Channel order and label values of the nnU-Net input and output must stay consistent.
+
+## Rules for reviews and answers
+
+- This repository is public, so everything you write here is public. Never quote patient data, credentials or private information about people.
+- Claude only reviews and answers in this repository, it does not push to branches.
+- Report problems that a change introduces and that you checked, with the file and line. Do not comment on formatting: it is done automatically by black (a maintainer comments `/format` on the pull request).
+- Check the numerics of image code: array axes and orientation, voxel spacing, dtype and value range, and whether label maps stay integer-valued.
+- Check that a change keeps the public API and the documented behavior (README, `docs/`) consistent, and that new behavior has a test.
