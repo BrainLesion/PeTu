@@ -33,6 +33,7 @@ nnunetv2 = "2.5.2"
 rich = "^13.9.4"
 blosc2 = "^2.0.0"
 connected-components-3d = "^3.23.0"
+auxiliary = ">=0.5.0"
 
 
 [tool.poetry.group.dev.dependencies]

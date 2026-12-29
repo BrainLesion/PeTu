@@ -60,7 +60,7 @@ def test_threshold_probabilities(
     )  # Simulating 3-label probabilities
     mock_np_load.return_value = {"probabilities": mock_probabilities}
 
-    (et, cc, t2h, affine) = mock_model_handler.threshold_probabilities(tmp_path)
+    et, cc, t2h, affine = mock_model_handler.threshold_probabilities(tmp_path)
 
     assert et.shape == (33, 22, 11)
     assert cc.shape == (33, 22, 11)
